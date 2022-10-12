@@ -1,7 +1,7 @@
 // Esse tipo de comentário que estão antes de todas as funções são chamados de JSdoc,
 // experimente passar o mouse sobre o nome das funções e verá que elas possuem descrições! 
 
-const { fetchProducts } = require('./helpers/fetchProducts');
+// const { fetchProducts } = require('./helpers/fetchProducts');
 
 // Fique a vontade para modificar o código já escrito e criar suas próprias funções!
 
@@ -78,21 +78,11 @@ const dadosProdutos = async () => {
   const produtos = await fetchProducts('computador');
   const { results } = produtos;
   const productList = document.querySelector('.items');
-  results.forEach(({ id, title, thumbnail }) => {
-    const obj = createProductItemElement({ id, title, thumbnail });
+  const resultado = results.forEach((produto) => {
+    productList.appendChild(createProductItemElement(produto));
   });
-  return productList.appendChild(obj);
+  return resultado;
 };
-
-const teste = document.querySelector('.items');
-const criaDiv = () => {
-  const newDiv = document.createElement('div');
-
-  teste.appendChild(newDiv);
-};
-console.log(teste);
-
-criaDiv();
 
 window.onload = () => {
 dadosProdutos();
