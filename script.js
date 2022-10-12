@@ -1,8 +1,6 @@
 // Esse tipo de comentário que estão antes de todas as funções são chamados de JSdoc,
 // experimente passar o mouse sobre o nome das funções e verá que elas possuem descrições! 
 
-// const { fetchProducts } = require('./helpers/fetchProducts');
-
 // Fique a vontade para modificar o código já escrito e criar suas próprias funções!
 
 /**
@@ -31,6 +29,10 @@ const createCustomElement = (element, className, innerText) => {
   return e;
 };
 
+const cartItemClickListener = (event) => {
+  event.target.remove();
+};
+
 /**
  * Função responsável por criar e retornar o elemento do produto.
  * @param {Object} product - Objeto do produto. 
@@ -39,7 +41,24 @@ const createCustomElement = (element, className, innerText) => {
  * @param {string} product.thumbnail - URL da imagem do produto.
  * @returns {Element} Elemento de produto.
  */
+
+ const createCartItemElement = ({ id, title, price }) => {
+  const li = document.createElement('li');
+  li.className = 'cart__item';
+  li.innerText = `ID: ${id} | TITLE: ${title} | PRICE: $${price}`;
+  li.addEventListener('click', cartItemClickListener);
+  return li;
+};
+
+ const getCartItem = async (event) => {
+  const cart = document.querySelector('.cart__items');
+  const produto = event.target.parentNode.firstChild.innerText;
+  const item = await fetchItem(produto);
+  cart.appendChild(createCartItemElement(item));
+};
+
 const createProductItemElement = ({ id, title, thumbnail }) => {
+  const butaos = document.querySelectorAll('.item__add');
   const section = document.createElement('section');
   section.className = 'item';
 
@@ -47,7 +66,10 @@ const createProductItemElement = ({ id, title, thumbnail }) => {
   section.appendChild(createCustomElement('span', 'item__title', title));
   section.appendChild(createProductImageElement(thumbnail));
   section.appendChild(createCustomElement('button', 'item__add', 'Adicionar ao carrinho!'));
-
+  
+  butaos.forEach((butao) => {
+  butao.addEventListener('click', getCartItem);
+});
   return section;
 };
 
@@ -66,13 +88,6 @@ const getIdFromProductItem = (product) => product.querySelector('span.id').inner
  * @param {string} product.price - Preço do produto.
  * @returns {Element} Elemento de um item do carrinho.
  */
-const createCartItemElement = ({ id, title, price }) => {
-  const li = document.createElement('li');
-  li.className = 'cart__item';
-  li.innerText = `ID: ${id} | TITLE: ${title} | PRICE: $${price}`;
-  li.addEventListener('click', cartItemClickListener);
-  return li;
-};
 
 const dadosProdutos = async () => {
   const produtos = await fetchProducts('computador');
