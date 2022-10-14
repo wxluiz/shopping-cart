@@ -15,6 +15,8 @@ const createProductImageElement = (imageSource) => {
   return img;
 };
 
+const cart = document.querySelector('.cart__items');
+
 /**
  * Função responsável por criar e retornar qualquer elemento.
  * @param {string} element - Nome do elemento a ser criado.
@@ -27,6 +29,26 @@ const createCustomElement = (element, className, innerText) => {
   e.className = className;
   e.innerText = innerText;
   return e;
+};
+
+const removeAndSave = (item) => {
+  item.remove();
+  const allItemsCart = document.querySelectorAll('.cart__item');
+  if (allItemsCart.length > 0) {
+    const cartHTML = cart.innerHTML;
+    saveCartItems(cartHTML);
+  } else {
+    localStorage.clear();
+  }
+};
+
+const removeItemsCart = () => {
+  const allItemsCart = document.querySelectorAll('.cart__item');
+  if (allItemsCart.length > 0) {
+    allItemsCart.forEach((item) => {
+      item.addEventListener('click', () => removeAndSave(item));
+    });
+  }
 };
 
 const cartItemClickListener = (event) => {
@@ -51,10 +73,11 @@ const cartItemClickListener = (event) => {
 };
 
  const getCartItem = async (event) => {
-  const cart = document.querySelector('.cart__items');
   const produto = event.target.parentNode.firstChild.innerText;
   const item = await fetchItem(produto);
   cart.appendChild(createCartItemElement(item));
+  const itemsCart = cart.innerHTML;
+  saveCartItems(itemsCart);
 };
 
 const createProductItemElement = ({ id, title, thumbnail }) => {
@@ -101,4 +124,9 @@ const dadosProdutos = async () => {
 
 window.onload = () => {
 dadosProdutos();
+if (localStorage.length > 0) {
+  const recovery = getSavedCartItems();
+  cart.innerHTML = recovery;
+}
+removeItemsCart();
 };
