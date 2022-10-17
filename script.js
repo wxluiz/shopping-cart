@@ -142,6 +142,15 @@ const dadosProdutos = async () => {
   return resultado;
 };
 
+const botaoLimpar = () => {
+  const botao = document.querySelector('.empty-cart');
+  botao.addEventListener('click', () => {
+    cart.innerHTML = '';
+    somaTudo();
+    localStorage.clear();
+  });
+};
+
 window.onload = () => {
 dadosProdutos();
 if (localStorage.length > 0) {
@@ -150,4 +159,5 @@ if (localStorage.length > 0) {
 }
 removeItemsCart();
 somaTudo();
+botaoLimpar();
 };
