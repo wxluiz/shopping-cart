@@ -22,6 +22,19 @@ const somaTudo = () => {
   }
   console.log(arrayDePreços);
 };
+
+const carregando = () => {
+  const load = document.querySelector('.load');
+  const texto = document.createElement('span');
+  texto.innerHTML = 'carregando...';
+  texto.className = 'loading';
+  load.appendChild(texto);
+};
+
+const removeCarregando = () => {
+  const load = document.querySelector('.load');
+  load.innerHTML = '';
+};
 /**
  * Função responsável por criar e retornar o elemento de imagem do produto.
  * @param {string} imageSource - URL da imagem.
@@ -92,12 +105,14 @@ const cartItemClickListener = (event) => {
 };
 
  const getCartItem = async (event) => {
+  carregando();
   const produto = event.target.parentNode.firstChild.innerText;
   const item = await fetchItem(produto);
   cart.appendChild(createCartItemElement(item));
   const itemsCart = cart.innerHTML;
   saveCartItems(itemsCart);
   somaTudo();
+  removeCarregando();
 };
 
 const createProductItemElement = ({ id, title, thumbnail }) => {
@@ -133,12 +148,14 @@ const getIdFromProductItem = (product) => product.querySelector('span.id').inner
  */
 
 const dadosProdutos = async () => {
+  carregando();
   const produtos = await fetchProducts('computador');
   const { results } = produtos;
   const productList = document.querySelector('.items');
   const resultado = results.forEach((produto) => {
     productList.appendChild(createProductItemElement(produto));
   });
+  removeCarregando();
   return resultado;
 };
 
