@@ -3,6 +3,25 @@
 
 // Fique a vontade para modificar o código já escrito e criar suas próprias funções!
 
+const cart = document.querySelector('.cart__items');
+
+const somaTudo = () => {
+  const total = document.querySelector('.total-price');
+  const carrin = cart.children;
+  const array = Array.from(carrin);
+  const arrayDePreços = [];
+  array.forEach((element) => {
+    const preco = element.innerHTML.split('$');
+    arrayDePreços.push(preco[1]);
+  });
+  const preçoTotal = arrayDePreços.reduce((acc, curr) => acc + Number(curr), 0);
+  if (cart.innerHTML.length > 0) {
+    total.innerHTML = `Total: R$ ${preçoTotal}`;
+  } else {
+    total.innerHTML = 'Total: R$ 0,00';
+  }
+  console.log(arrayDePreços);
+};
 /**
  * Função responsável por criar e retornar o elemento de imagem do produto.
  * @param {string} imageSource - URL da imagem.
@@ -14,8 +33,6 @@ const createProductImageElement = (imageSource) => {
   img.src = imageSource;
   return img;
 };
-
-const cart = document.querySelector('.cart__items');
 
 /**
  * Função responsável por criar e retornar qualquer elemento.
@@ -40,6 +57,7 @@ const removeAndSave = (item) => {
   } else {
     localStorage.clear();
   }
+  somaTudo();
 };
 
 const removeItemsCart = () => {
@@ -53,6 +71,7 @@ const removeItemsCart = () => {
 
 const cartItemClickListener = (event) => {
   event.target.remove();
+  somaTudo();
 };
 
 /**
@@ -78,6 +97,7 @@ const cartItemClickListener = (event) => {
   cart.appendChild(createCartItemElement(item));
   const itemsCart = cart.innerHTML;
   saveCartItems(itemsCart);
+  somaTudo();
 };
 
 const createProductItemElement = ({ id, title, thumbnail }) => {
@@ -129,4 +149,5 @@ if (localStorage.length > 0) {
   cart.innerHTML = recovery;
 }
 removeItemsCart();
+somaTudo();
 };
